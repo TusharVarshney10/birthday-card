@@ -1,5 +1,5 @@
 :root {
-  --border-color: #ef5050;
+  --border-color: #6f19b0;
   --text-color: #331717;
   --primary-bg: #fbdcdc;
   --shadow-color: rgba(0, 0, 0, 0.62);
@@ -33,7 +33,7 @@ body {
       rgb(255, 255, 255),
       rgba(255, 255, 255, 0.5)
     ),
-    url("data:image/jpeg;base64,/9j/..."); /* same base64 */
+    url("https://media.istockphoto.com/id/1257861062/photo/kitten-on-white-with-birthday-cake-celebration.jpg?s=612x612&w=0&k=20&c=UubTfqyodGiIpMsLHYmd34h7r9OLWvnJrR6Cc6sscA4="); /* same base64 */
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
