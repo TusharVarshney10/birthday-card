@@ -1,0 +1,179 @@
+:root {
+  --border-color: #ef5050;
+  --text-color: #331717;
+  --primary-bg: #fbdcdc;
+  --shadow-color: rgba(0, 0, 0, 0.62);
+}
+
+/* General Body Reset */
+body {
+  background-color: var(--primary-bg);
+  margin: 0;
+  font-family: "Nobile", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px; /* Prevent card from touching edges */
+  overflow-x: hidden;
+}
+
+/* Main Birthday Card */
+.Birthday-Card {
+  position: relative;
+  width: min(90%, 380px); /* auto scales */
+  aspect-ratio: 3 / 4;
+  border: 10px solid var(--border-color);
+  box-shadow: inset 10px 0px 15px 0px var(--shadow-color);
+  margin: auto;
+  border-radius: 10px;
+
+  background-image: linear-gradient(
+      to bottom,
+      rgb(255, 255, 255),
+      rgba(255, 255, 255, 0.5)
+    ),
+    url("data:image/jpeg;base64,/9j/..."); /* same base64 */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  transition: transform 0.3s ease;
+}
+
+.Birthday-Card:hover {
+  transform: scale(1.02);
+}
+
+/* Text Content */
+.text {
+  width: 85%;
+  height: 80%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.text p {
+  font-size: clamp(0.9rem, 1.2vw + 0.8rem, 1.2rem);
+  color: var(--text-color);
+  margin: 18px 0;
+}
+
+.text .title {
+  font-size: clamp(1.2rem, 2vw + 1rem, 1.8rem);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+/* Outer Cover Effects */
+.cover-outer {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  border: 10px solid var(--border-color);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  transform-origin: 0% 50%;
+  transform: perspective(800px) rotateY(0deg);
+  transition: all 0.8s ease-in-out;
+}
+
+.cover-outer img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0px 16px 11px 7px var(--shadow-color);
+  border-radius: 5px;
+}
+
+/* Inner Cover Effect */
+.cover-inner {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 10px solid var(--border-color);
+  background-color: var(--border-color);
+  backface-visibility: visible;
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+  transform-style: preserve-3d;
+  transform-origin: 0% 50%;
+  transform: perspective(800px) rotateY(0deg);
+  transition: all 0.8s ease-in-out;
+  overflow: hidden;
+}
+
+.cover-inner img {
+  transform: rotateY(170deg);
+  width: 100%;
+  height: auto;
+}
+
+/* Hover Effects */
+.Birthday-Card:hover .cover-outer {
+  transform: perspective(800px) rotateY(-170deg);
+}
+
+.Birthday-Card:hover .cover-inner {
+  transform: perspective(800px) rotateY(-170deg);
+  box-shadow: 7px 0 5px 0 rgba(0, 0, 0, 0.3),
+    inset 2px 0 15px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* --------------------------- */
+/* RESPONSIVE IMPROVEMENTS */
+/* --------------------------- */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .Birthday-Card {
+    width: 95%;
+    border-width: 8px;
+  }
+
+  .cover-outer,
+  .cover-inner {
+    border-width: 8px;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .Birthday-Card {
+    width: 100%;
+    aspect-ratio: 3/5; /* taller & fits mobile better */
+    border-width: 6px;
+  }
+
+  .cover-outer,
+  .cover-inner {
+    border-width: 6px;
+  }
+
+  .text .title {
+    font-size: 1.2rem;
+  }
+
+  .text p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Very Small Phones */
+@media (max-width: 360px) {
+  .Birthday-Card {
+    aspect-ratio: unset;
+    height: auto;
+    padding-bottom: 20px;
+  }
+
+  .text {
+    height: auto;
+  }
+}
